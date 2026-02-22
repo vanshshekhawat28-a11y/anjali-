@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Just For You</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#fdfbff,#e0e7ff);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+}
+
+.container{
+    width:90%;
+    max-width:850px;
+    background:white;
+    padding:50px;
+    border-radius:25px;
+    box-shadow:0 25px 70px rgba(0,0,0,0.12);
+    text-align:center;
+    position:relative;
+    transition:0.6s;
+}
+
+h1{
+    font-family:'Playfair Display',serif;
+    margin-bottom:20px;
+}
+
+p{
+    line-height:1.9;
+    color:#444;
+    font-size:17px;
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    background:#8b5cf6;
+    color:white;
+    cursor:pointer;
+    margin:10px;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#6d28d9;
+    transform:scale(1.07);
+}
+
+.hidden{
+    display:none;
+}
+
+.fade{
+    opacity:0;
+    transform:translateY(20px);
+}
+
+.show{
+    opacity:1;
+    transform:translateY(0px);
+}
+
+.option-msg{
+    margin-top:15px;
+    font-weight:500;
+    color:#7c3aed;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container show" id="box">
+
+<!-- PAGE 1 -->
+<div class="page" id="page1">
+<h1>Hey… 😊</h1>
+<p>
+Before you start reading anything,  
+just sit comfortably… breathe once…  
+
+This is something simple.  
+No pressure. No drama.  
+
+Just scroll slowly.
+</p>
+<button onclick="nextPage()">Start</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page hidden" id="page2">
+<h1>One Question.</h1>
+<p>
+If the whole world is against you…  
+which person would you want standing for you?
+</p>
+
+<button onclick="selectAnswer()">Me</button>
+<button onclick="selectAnswer()">Me</button>
+<button onclick="selectAnswer()">Me</button>
+
+<div class="option-msg" id="msg"></div>
+<br>
+<button onclick="nextPage()" id="nextBtn" class="hidden">Next</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page hidden" id="page3">
+<h1>Something About You</h1>
+<p>
+You are not loud.  
+You are not dramatic.  
+You are simple. Calm. Real.  
+
+And maybe that’s why everything feels different around you.  
+
+There’s something about the way you look at things…  
+like you quietly understand the world without trying too hard.  
+
+I don’t know if anyone has told you this properly…  
+but your eyes don’t just look. They speak.  
+
+Sometimes when you look at me,  
+it feels like the noise around disappears.  
+
+It’s strange how two eyes can feel like a whole universe.  
+
+When you go offline, everything feels paused.  
+Like the world is running… but mine slows down.  
+
+And when you smile, I don’t know why…  
+but I feel lighter.  
+
+If you don’t show up one day,  
+it feels quiet… empty.  
+
+Maybe I don’t say much.  
+But your presence matters more than you realize.
+</p>
+<button onclick="nextPage()">Continue</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page hidden" id="page4">
+<h1>One Honest Thing</h1>
+<p>
+I know you have trust issues.  
+
+And I will never force you to talk to me.  
+Never force you to explain yourself.  
+Never force you for anything.  
+
+Do whatever feels right to you.  
+Go at your own pace.  
+
+But just know this —  
+
+You are always special to me.  
+The best memory.  
+The best person.  
+The most genuinely kind-hearted girl.  
+
+No pressure.  
+No expectations.  
+
+Just respect.
+</p>
+<button onclick="nextPage()">Final</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page hidden" id="page5">
+<h1>Bas Ab… 😌</h1>
+<p style="font-size:22px; letter-spacing:2px;">
+Sooooooooooooooo jaoooooooooooooooooooooooooooooo 😴✨
+<br><br>
+And smile a little before sleeping.
+</p>
+</div>
+
+</div>
+
+<script>
+let current=1;
+
+function nextPage(){
+    document.getElementById("page"+current).classList.add("hidden");
+    current++;
+    document.getElementById("page"+current).classList.remove("hidden");
+}
+
+function selectAnswer(){
+    document.getElementById("msg").innerText="Ye question nahi tha… ye to bas main bata raha tha 🙂";
+    document.getElementById("nextBtn").classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
